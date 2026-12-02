@@ -1,32 +1,47 @@
 {
   "name": "@cocomap/map",
   "version": "2.0.0",
-  "description": "CocoMap Open API JavaScript SDK",
+  "description": "CocoMap multi-vendor map API SDK — Amap/Gaode, Tencent Map, Baidu Map (Bearer auth, typed clients)",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js"
   },
   "files": [
-    "src"
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18"
   },
   "keywords": [
     "amap",
-    "map",
+    "gaode",
+    "baidu-map",
+    "tencent-map",
     "geocoding",
-    "cocomap"
+    "reverse-geocoding",
+    "poi",
+    "place-search",
+    "routing",
+    "lbs",
+    "map-api",
+    "cocomap",
+    "openapi"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/COCOSTEAM/cocomap-sdk.git",
+    "url": "git+https://github.com/COCOSTEAM/cocomap-sdk.git",
     "directory": "javascript"
   },
   "homepage": "https://map.culture09.xyz",
   "bugs": {
     "url": "https://github.com/COCOSTEAM/cocomap-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

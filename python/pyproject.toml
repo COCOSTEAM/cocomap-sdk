@@ -5,19 +5,42 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cocomap"
 version = "2.0.0"
-description = "可可地图 Open API Python SDK"
+description = "CocoMap multi-vendor map API SDK — Amap/Gaode, Tencent Map, Baidu Map"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
-authors = [{ name = "CocoMap" }]
-keywords = ["amap", "map", "geocoding", "poi"]
+license = "MIT"
+authors = [{ name = "COCOSTEAM", email = "noreply@culture09.xyz" }]
+keywords = [
+  "amap",
+  "gaode",
+  "baidu-map",
+  "tencent-map",
+  "geocoding",
+  "poi",
+  "routing",
+  "lbs",
+  "map-api",
+  "cocomap",
+]
 classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries",
   "Operating System :: OS Independent",
 ]
 
 [project.urls]
 Homepage = "https://map.culture09.xyz"
+Documentation = "https://map.culture09.xyz"
+Repository = "https://github.com/COCOSTEAM/cocomap-sdk"
+Issues = "https://github.com/COCOSTEAM/cocomap-sdk/issues"
+"Agent brief" = "https://map.culture09.xyz/llms.txt"
 
 [tool.setuptools.packages.find]
 where = ["."]
