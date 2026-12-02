@@ -49,8 +49,8 @@ Start with a Host swap; pick up the SDK when you want types.
 
 | Language | Command |
 |----------|---------|
-| **JavaScript** | `npm i @cocomap/map` or `npm i ./javascript` |
-| **Python** | `pip install -e ./python` |
+| **JavaScript** | `npm i @cocomap/map` |
+| **Python** | `pip install cocomap` |
 | **Java** | `cd java && mvn -q install` → `com.cocomap:cocomap:2.0.0` |
 | **Go** | `go get github.com/COCOSTEAM/cocomap-sdk/go@latest` |
 
