@@ -1,18 +1,18 @@
-# CocoMap SDK · 可可地图 SDK
+# CocoMap SDK
 
-> **EN** Official Key quota too low · three map vendors, three SDKs · self-hosting a proxy is painful?  
-> Swap the Host to CocoMap — same paths, works immediately.  
+> Official map Key quota ran out? Tired of maintaining three vendor SDKs?  
+> **Swap the Host. Keep the path. Ship today.**
 >
-> **中文** 官方 Key 配额不够 · 多厂接口各搞一套 · 自建代理又难又贵？  
-> 把 Host 换成 CocoMap，路径不变，立刻可用。
+> 官方 Key 配额不够？多厂 SDK 各写一套太累？  
+> **只换 Host，路径不动，马上能用。**
 
 ```bash
-# Keep Amap path · 高德路径原样保留 · only swap Host + Bearer
 curl -sS 'https://map.culture09.xyz/v3/place/text?keywords=天河公园&city=广州' \
   -H 'Authorization: Bearer sk_coco_YOUR_KEY'
 ```
 
-🌐 **Website / Console / Docs · 官网 / 控制台 / 文档试调** → [https://map.culture09.xyz](https://map.culture09.xyz)
+[Website · 官网](https://map.culture09.xyz) · docs, console, try-it-out  
+文档 / 控制台 / 在线试调都在上面。
 
 [![Website](https://img.shields.io/badge/website-map.culture09.xyz-0ea5e9?logo=googlechrome&logoColor=white)](https://map.culture09.xyz)
 [![JavaScript](https://img.shields.io/badge/JS-@cocomap%2Fmap-F7DF1E?logo=javascript&logoColor=black)](./javascript)
@@ -24,43 +24,42 @@ curl -sS 'https://map.culture09.xyz/v3/place/text?keywords=天河公园&city=广
 [![Tencent](https://img.shields.io/badge/Tencent%20Map-compatible-00A4FF)](https://map.culture09.xyz)
 [![Baidu](https://img.shields.io/badge/Baidu%20Map-compatible-2932E1)](https://map.culture09.xyz)
 
-**Keywords · 关键词：** `amap` · `gaode` · `高德地图` · `baidu-map` · `tencent-map` · `geocoding` · `reverse-geocoding` · `poi` · `place-search` · `routing` · `directions` · `lbs` · `map-api` · `openapi` · `sdk` · `javascript` · `python` · `java` · `golang`
-
 <p align="center">
   <img src="./docs/images/01-docs.webp" alt="CocoMap API Docs" width="860" />
 </p>
 
 ---
 
-## Why CocoMap · 为什么用
+## Why CocoMap
 
-| Pain · 痛点 | CocoMap |
-|------|---------|
-| Official Key daily quota / 官方 Key 日配额打满 | Shared quota pool + console · 额度池 + 控制台一眼看清 |
-| Amap / Tencent / Baidu each need a SDK · 三厂各写一套 | One client, three namespaces · 一个 Client，三厂命名空间 |
-| Self-host proxy, keys, anti-ban · 自建转发养 Key 防封 | Drop-in paths · 开箱即用，路径兼容官方 |
-| Agents / scripts need stable LBS · Agent / 脚本要稳 | Bearer + curl / SDK |
+| Pain | With CocoMap |
+|------|----------------|
+| Daily Key quota burns out | Shared pool + clear console usage |
+| Amap / Tencent / Baidu each need their own client | One client, three namespaces |
+| Self-hosting a proxy (keys, bans, billing) | Drop-in paths, ready to call |
+| Agents & scripts need stable LBS | Plain Bearer + curl, or typed SDK |
 
-Host swap first; add typed SDK when you need it.  
-先换 Host 就能跑；要类型安全再上 SDK。
+Start with a Host swap; pick up the SDK when you want types.
+
+**中文：** 配额打满、三厂各一套、自建代理又难又贵——换个 Host 就能跑；要类型安全再上 SDK。额度池、控制台、高德 / 腾讯 / 百度同一入口。
 
 ---
 
-## Install · 安装
+## Install
 
-| Language | Install |
+| Language | Command |
 |----------|---------|
-| **JavaScript** | `npm i @cocomap/map` · or `npm i ./javascript` |
+| **JavaScript** | `npm i @cocomap/map` or `npm i ./javascript` |
 | **Python** | `pip install -e ./python` |
 | **Java** | `cd java && mvn -q install` → `com.cocomap:cocomap:2.0.0` |
 | **Go** | `go get github.com/COCOSTEAM/cocomap-sdk/go@latest` |
 
-Default API · 默认地址：`https://map.culture09.xyz`  
-Get a trial key in the [console · 控制台领取试用额度](https://map.culture09.xyz).
+API base: `https://map.culture09.xyz`  
+Grab a trial key in the [console](https://map.culture09.xyz)（控制台可领试用额度）.
 
 ---
 
-## Quick start · 快速开始
+## Quick start
 
 ### JavaScript
 
@@ -105,20 +104,21 @@ resp, _ := client.Amap.PlaceText(ctx, map[string]string{
 fmt.Println(resp.Data)
 ```
 
-Namespaces · 三厂命名空间：`client.amap` / `client.tencent` / `client.baidu`  
+Namespaces: `client.amap` / `client.tencent` / `client.baidu`  
 (Java: `getAmap()` … · Go: `Amap` …).  
-Each request sends `X-Cocomap-Provider`; upstream fields pass through.  
-每请求自动带 `X-Cocomap-Provider`；响应透传上游字段。
+Every call sends `X-Cocomap-Provider`; response fields pass through from upstream.
+
+三厂命名空间如上；响应透传上游字段，不强制统一 schema。
 
 ---
 
-## Product preview · 产品预览
+## Preview
 
-| Docs · 文档 | Console · 控制台 |
+| Docs | Console |
 |:---:|:---:|
 | <img src="./docs/images/01-docs.webp" width="420" alt="API docs" /> | <img src="./docs/images/03-console.webp" width="420" alt="Console" /> |
 
-| API Keys | Login · 登录 |
+| API Keys | Login |
 |:---:|:---:|
 | <img src="./docs/images/04-console-keys.webp" width="420" alt="API Keys" /> | <img src="./docs/images/02-login.webp" width="420" alt="Login" /> |
 
@@ -134,10 +134,9 @@ Each request sends `X-Cocomap-Provider`; upstream fields pass through.
 
 ---
 
-## Host swap (no SDK) · 无 SDK 换 Host
+## Host swap (no SDK)
 
-Already calling Amap HTTP? Change two things only.  
-已有高德 HTTP 调用？只改两处：
+Already on Amap HTTP? Change two lines:
 
 ```diff
 - https://restapi.amap.com/v3/place/text?...
@@ -147,30 +146,35 @@ Already calling Amap HTTP? Change two things only.
 + Authorization: Bearer sk_coco_YOUR_KEY
 ```
 
-Minimal demo · 极简说明仓：[amap-host-swap-demo](https://github.com/COCOSTEAM/amap-host-swap-demo)
-
-Tencent / Baidu: keep official paths, swap Host — see [docs · 官网文档](https://map.culture09.xyz).
+Tiny walkthrough: [amap-host-swap-demo](https://github.com/COCOSTEAM/amap-host-swap-demo)  
+腾讯 / 百度同理：路径跟官方，Host 换成 CocoMap，详见[官网文档](https://map.culture09.xyz)。
 
 ---
 
-## Repo layout · 目录
+## Layout
 
 ```text
 javascript/   @cocomap/map
 python/       cocomap
 java/         com.cocomap:cocomap
 go/           github.com/COCOSTEAM/cocomap-sdk/go
-docs/images/  product screenshots
+docs/images/  screenshots
 ```
 
-Synced from the main platform · 源码与主平台同步 — [SYNC.md](./SYNC.md).
+Synced from the main platform — see [SYNC.md](./SYNC.md).
 
 ---
 
-## Links · 链接
+## Keywords
 
-- 🌐 Website: [map.culture09.xyz](https://map.culture09.xyz)
-- 🔁 Host-swap demo: [amap-host-swap-demo](https://github.com/COCOSTEAM/amap-host-swap-demo)
-- 📦 This SDK: [cocomap-sdk](https://github.com/COCOSTEAM/cocomap-sdk)
+`amap` · `gaode` · `高德地图` · `baidu-map` · `tencent-map` · `geocoding` · `reverse-geocoding` · `poi` · `place-search` · `routing` · `directions` · `lbs` · `map-api` · `openapi` · `sdk`
+
+---
+
+## Links
+
+- Website: [map.culture09.xyz](https://map.culture09.xyz)
+- Host-swap demo: [amap-host-swap-demo](https://github.com/COCOSTEAM/amap-host-swap-demo)
+- This repo: [cocomap-sdk](https://github.com/COCOSTEAM/cocomap-sdk)
 
 MIT · © COCOSTEAM
