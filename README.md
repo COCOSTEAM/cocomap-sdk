@@ -174,6 +174,7 @@ Synced from the main platform — see [SYNC.md](./SYNC.md).
 ## Links
 
 - Website: [map.culture09.xyz](https://map.culture09.xyz)
+- Agent brief: [llms.txt](https://map.culture09.xyz/llms.txt) · [AGENTS.md](./AGENTS.md)
 - Host-swap demo: [amap-host-swap-demo](https://github.com/COCOSTEAM/amap-host-swap-demo)
 - This repo: [cocomap-sdk](https://github.com/COCOSTEAM/cocomap-sdk)
 
