@@ -1,0 +1,32 @@
+{
+  "name": "@cocomap/map",
+  "version": "2.0.0",
+  "description": "CocoMap Open API JavaScript SDK",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "amap",
+    "map",
+    "geocoding",
+    "cocomap"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/COCOSTEAM/cocomap-sdk.git",
+    "directory": "javascript"
+  },
+  "homepage": "https://map.culture09.xyz",
+  "bugs": {
+    "url": "https://github.com/COCOSTEAM/cocomap-sdk/issues"
+  }
+}
